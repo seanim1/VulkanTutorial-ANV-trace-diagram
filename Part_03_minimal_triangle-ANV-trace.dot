@@ -1,0 +1,164 @@
+digraph call_graph {
+    graph [rankdir=LR, splines=polyline, fontname="Helvetica"]
+    node  [fontname="Helvetica", fontsize=12, style=filled]
+    edge  [fontname="Helvetica", fontsize=10]
+
+    vk_instance_dispatch_table [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="vk_instance_dispatch_table"  BGCOLOR="#acd7ff"><FONT COLOR="black">&lt;src/intel/vulkan/anv_private.h&gt;<BR/>struct vk_instance_dispatch_table</FONT></TD></TR>
+    </TABLE>>]
+    anv_instance [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="anv_instance"  BGCOLOR="#acd7ff" HREF="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_private.h#L123" TARGET="_blank"><FONT COLOR="black">&lt;src/intel/vulkan/anv_private.h&gt;<BR/>struct anv_instance</FONT></TD></TR>
+        <TR><TD PORT="vk_instance" BGCOLOR="#ffbbbb">&lt;src/vulkan/runtime/vk_instance.h&gt;<BR/>struct vk_instance</TD></TR>
+        <TR><TD PORT="workaround_flag_1" BGCOLOR="#acd7ff">bool assume_full_subgroups</TD></TR>
+        <TR><TD PORT="workaround_flag_2" BGCOLOR="#acd7ff">bool no_16bit</TD></TR>
+        <TR><TD PORT="workaround_flag_3" BGCOLOR="#acd7ff">unsigned generated_indirect_ring_threshold</TD></TR>
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">keeps track of vk_instance struct <BR/> and numerous workaround flags for <BR/> game bugs, HW, performance, etc...</TD></TR>
+    </TABLE>>]
+    vk_instance [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="vk_instance"  BGCOLOR="#ffbbbb"><FONT COLOR="black">&lt;src/vulkan/runtime/vk_instance.h&gt;<BR/>struct vk_instance</FONT></TD></TR>
+        <TR><TD PORT="alloc" BGCOLOR="#ffbbbb">&lt;vulkan/vulkan_core.h&gt;<BR/>VkAllocationCallbacks alloc</TD></TR>
+        <TR><TD PORT="vk_app_info" BGCOLOR="#ffbbbb">struct vk_app_info</TD></TR>
+        <TR><TD PORT="vk_instance_extension_table" BGCOLOR="#ffbbbb">struct vk_instance_extension_table</TD></TR>
+        <TR><TD PORT="physical_devices_enumerate" BGCOLOR="#ffbbbb">* physical_devices.enumerate</TD></TR>
+        <TR><TD PORT="physical_devices_try_create_for_drm" BGCOLOR="#ffbbbb">* physical_devices.try_create_for_drm</TD></TR>
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">try_create_for_drm handle will be used <BR/> in createPhysicalDevice</TD></TR>
+    </TABLE>>]
+    vk_instance_extension_table [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="vk_instance_extension_table"  BGCOLOR="#ffbbbb"><FONT COLOR="black">&lt;build/src/vulkan/util/vk_extensions.h&gt;<BR/>struct vk_instance_extension_table</FONT></TD></TR>
+        <TR><TD PORT="extensions" BGCOLOR="#ffbbbb">bool extensions[VK_INSTANCE_EXTENSION_COUNT]</TD></TR>
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">keeps track of instance extensions like <BR/> KHR_xlib_surface <BR/> KHR_external_memory_capabilities </TD></TR>
+    </TABLE>>]
+    
+    vkCreateInstance  [label="vkCreateInstance", shape=box, fillcolor="#d5bbff", URL="https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateInstance.html", target="_blank"]
+    VkInstance  [label="VkInstance", shape=box, fillcolor="#d5bbff", URL="https://docs.vulkan.org/refpages/latest/refpages/source/VkInstance.html", target="_blank"]
+    anv_CreateInstance  [label="anv_CreateInstance", shape=box, fillcolor="#acd7ff" URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_instance.c?ref_type=heads#L162", target="_blank"]
+    vk_instance_dispatch_table_from_entrypoints  [label="<build/src/vulkan/UTIL/vk_dispatch_table.c>\n vk_instance_dispatch_table_from_entrypoints", shape=box, fillcolor="#ffde57", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/util/vk_dispatch_table_gen.py?ref_type=heads#L237", target="_blank"]
+    vk_instance_init  [label="vk_instance_init", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L54", target="_blank"]
+    vk_object_base_instance_init  [label="vk_object_base_instance_init", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_object.c?ref_type=heads#L48", target="_blank"]
+    anv_init_dri_options  [label="anv_init_dri_options", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_instance.c?ref_type=heads#L97", target="_blank"]
+
+    // vkCreateInstance functions
+    vkCreateInstance -> anv_CreateInstance
+    anv_CreateInstance -> vk_instance_dispatch_table_from_entrypoints
+    anv_CreateInstance -> vk_instance_init
+    anv_CreateInstance -> vk_instance:physical_devices_enumerate [label="callback function registered \n anv_physical_device_try_create()"]
+    anv_CreateInstance -> vk_instance:physical_devices_try_create_for_drm [label="callback function registered \n anv_physical_device_destroy()"]
+    vk_instance_init -> vk_object_base_instance_init
+    vk_instance_init -> vk_instance_dispatch_table_from_entrypoints
+    vk_object_base_instance_init -> anv_instance:vk_instance
+    vk_instance_init -> vk_instance:vk_app_info [label="from application's pCreateInfo of vkCreateInstance"]
+    vk_instance_init -> vk_instance:vk_instance_extension_table [label="instance->enabled_extensions.extensions[idx] = true"]
+    anv_CreateInstance -> anv_init_dri_options
+    anv_init_dri_options -> anv_instance:workaround_flag_1 [label="setting game specific workaround"]
+    anv_init_dri_options -> anv_instance:workaround_flag_2 [label="setting game specific workaround"]
+    anv_init_dri_options -> anv_instance:workaround_flag_3 [label="setting game specific workaround"]
+
+    // vkCreateInstance resources
+    VkInstance -> anv_instance:anv_instance
+    anv_instance:vk_instance -> vk_instance:vk_instance
+    vk_instance:vk_instance_extension_table -> vk_instance_extension_table:vk_instance_extension_table
+    vk_instance_dispatch_table_from_entrypoints -> vk_instance_dispatch_table:vk_instance_dispatch_table [label="dispatch table is populated \n with anv_instance_entrypoints"]
+    vk_instance_dispatch_table_from_entrypoints -> vk_instance_dispatch_table:vk_instance_dispatch_table [label="dispatch table is populated \n with wsi_instance_entrypoints"]
+    vk_instance_dispatch_table_from_entrypoints -> vk_instance_dispatch_table:vk_instance_dispatch_table [label="dispatch table is populated \n with vk_common_instance_entrypoints"]
+
+    vk_physical_device [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="vk_physical_device"  BGCOLOR="#ffbbbb" HREF="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_physical_device.h?ref_type=heads#L47" TARGET="_blank"><FONT COLOR="black">struct vk_physical_device</FONT></TD></TR>
+        <TR><TD PORT="vk_instance" BGCOLOR="#ffbbbb">struct vk_instance *</TD></TR>
+        <TR><TD PORT="vk_device_extension_table" BGCOLOR="#ffbbbb">struct vk_device_extension_table</TD></TR>
+        <TR><TD PORT="vk_features" BGCOLOR="#ffbbbb">struct vk_features</TD></TR>
+        <TR><TD PORT="vk_properties" BGCOLOR="#ffbbbb">struct vk_properties</TD></TR>
+        <TR><TD PORT="wsi_device" BGCOLOR="#ffbbbb">struct *wsi_device</TD></TR>
+        <TR><TD PORT="vk_physical_device_dispatch_table" BGCOLOR="#ffbbbb">struct vk_physical_device_dispatch_table</TD></TR>
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">keeps track of vk_instance struct <BR/> and numerous workaround flags for <BR/> game bugs, HW, performance, etc...</TD></TR>
+    </TABLE>>]
+    anv_physical_device [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="anv_physical_device"  BGCOLOR="#acd7ff" HREF="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_physical_device.h?ref_type=heads#L47" TARGET="_blank"><FONT COLOR="black">struct anv_physical_device</FONT></TD></TR>
+        <TR><TD PORT="vk_physical_device" BGCOLOR="#ffbbbb">struct vk_physical_device</TD></TR>
+        <TR><TD PORT="brw_compiler" BGCOLOR="#ffbbbb">struct brw_compiler *</TD></TR>
+        <TR><TD PORT="isl_device" BGCOLOR="#ffbbbb">struct isl_device</TD></TR>
+        <TR><TD PORT="va" BGCOLOR="#ffbbbb">struct va</TD></TR>
+        <TR><TD PORT="memory" BGCOLOR="#ffbbbb">struct memory</TD></TR>
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">
+            Noticed anv_physical_device can be accessed <BR/> 
+            with vk_physical_device via container_of() <BR/>
+            BRW compiler initialized() <BR/>
+            Virtual Address Space layout for the GPU <BR/>
+            Sets up a disk cache for compiled shaders <BR/>
+        </TD></TR>
+    </TABLE>>]
+    anv_physical_device_va [shape=none, label=<<TABLE BORDER="8" CELLBORDER="0" CELLSPACING="0" COLOR="#d5bbff">
+        <TR><TD PORT="anv_physical_device_va"  BGCOLOR="#acd7ff" HREF="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_physical_device.h?ref_type=heads#L47" TARGET="_blank"><FONT COLOR="black">struct vk_physical_device</FONT></TD></TR>
+        <TR><TD PORT="first_2mb" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range first_2mb</TD></TR>
+        <TR><TD PORT="general_state_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range general_state_pool</TD></TR>
+        <TR><TD PORT="low_heap" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range low_heap</TD></TR>
+        <TR><TD PORT="binding_table_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range binding_table_pool</TD></TR>
+        <TR><TD PORT="internal_surface_state_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range internal_surface_state_pool</TD></TR>
+        <TR><TD PORT="scratch_surface_state_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range scratch_surface_state_pool</TD></TR>
+        <TR><TD PORT="bindless_surface_state_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range bindless_surface_state_pool</TD></TR>
+        <TR><TD PORT="dynamic_state_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range dynamic_state_pool</TD></TR>
+        <TR><TD PORT="dynamic_visible_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range dynamic_visible_pool</TD></TR>
+        <TR><TD PORT="indirect_descriptor_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range indirect_descriptor_pool</TD></TR>
+        <TR><TD PORT="indirect_push_descriptor_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range indirect_push_descriptor_pool</TD></TR>
+        <TR><TD PORT="shader_heap" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range shader_heap</TD></TR>
+        <TR><TD PORT="push_descriptor_buffer_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range push_descriptor_buffer_pool</TD></TR>
+        <TR><TD PORT="null_initialized_heap" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range null_initialized_heap</TD></TR>
+        <TR><TD PORT="aux_tt_pool" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range aux_tt_pool</TD></TR>
+        <TR><TD PORT="high_heap" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range high_heap</TD></TR>
+        <TR><TD PORT="trtt" ALIGN="LEFT" BGCOLOR="#acd7ff">struct anv_va_range trtt</TD></TR>
+
+        <TR><TD PORT="comment" BGCOLOR="#bbffc6">keeps track of vk_instance struct <BR/> and numerous workaround flags for <BR/> game bugs, HW, performance, etc...</TD></TR>
+    </TABLE>>]
+    vkEnumeratePhysicalDevices  [label="vkEnumeratePhysicalDevices", shape=box, fillcolor="#d5bbff", URL="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDevices.html", target="_blank"]
+    vk_common_EnumeratePhysicalDevices  [label="vk_common_EnumeratePhysicalDevices", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L484", target="_blank"]
+    enumerate_drm_physical_devices_locked  [label="enumerate_drm_physical_devices_locked", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L414", target="_blank"]
+    drmGetDevices2  [label="drmGetDevices2", shape=box, fillcolor="#ffbbbb"]
+    anv_physical_device_try_create  [label="anv_physical_device_try_create", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_physical_device.c?ref_type=heads#L2732", target="_blank"]
+    vk_physical_device_dispatch_table_from_entrypoints  [label="<build/src/vulkan/UTIL/vk_dispatch_table.c>\n vk_physical_device_dispatch_table_from_entrypoints", shape=box, fillcolor="#ffde57", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/util/vk_dispatch_table_gen.py?ref_type=heads#L242", target="_blank"]
+    vk_physical_device_init  [label="vk_physical_device_init", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_physical_device.c?ref_type=heads#L31", target="_blank"]
+    anv_physical_device_init_heaps  [label="anv_physical_device_init_heaps", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_physical_device.c?ref_type=heads#L2732", target="_blank"]
+    brw_compiler_create  [label="brw_compiler_create", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/compiler/brw/brw_compiler.c?ref_type=heads#L83", target="_blank"]
+    isl_device_init  [label="isl_device_init", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    anv_physical_device_init_va_ranges  [label="anv_physical_device_init_va_ranges", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    anv_physical_device_init_disk_cache  [label="anv_physical_device_init_disk_cache", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    get_device_extensions  [label="get_device_extensions", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    get_features  [label="get_features", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    get_properties  [label="get_properties", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+    anv_init_wsi  [label="anv_init_wsi", shape=box, fillcolor="#acd7ff", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/isl/isl.c?ref_type=heads#L316", target="_blank"]
+
+    // vkEnumeratePhysicalDevices functions
+    vkEnumeratePhysicalDevices -> vk_common_EnumeratePhysicalDevices
+    vk_common_EnumeratePhysicalDevices -> enumerate_drm_physical_devices_locked
+    enumerate_drm_physical_devices_locked -> drmGetDevices2
+    enumerate_drm_physical_devices_locked -> anv_physical_device_try_create
+    vk_instance:physical_devices_try_create_for_drm -> anv_physical_device_try_create [constraint=false, label="callback function", style=dashed]
+    anv_physical_device_try_create -> vk_physical_device_dispatch_table_from_entrypoints
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with anv_physical_device_entrypoints"]
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with wsi_physical_device_entrypoints"]
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with vk_common_physical_device_entrypoints"]
+    anv_physical_device_try_create -> anv_physical_device_init_heaps
+    anv_physical_device_try_create -> brw_compiler_create
+    anv_physical_device_try_create -> isl_device_init
+    anv_physical_device_try_create -> anv_physical_device_init_va_ranges
+    anv_physical_device_try_create -> anv_physical_device_init_disk_cache
+    anv_physical_device_try_create -> get_device_extensions
+    anv_physical_device_try_create -> get_features
+    anv_physical_device_try_create -> get_properties
+    anv_physical_device_try_create -> anv_init_wsi
+
+    anv_physical_device_init_heaps -> anv_physical_device:memory
+    brw_compiler_create -> anv_physical_device:brw_compiler
+    isl_device_init -> anv_physical_device:isl_device
+    anv_physical_device_init_va_ranges -> anv_physical_device:va
+    get_device_extensions -> vk_physical_device:vk_device_extension_table
+    get_features -> vk_physical_device:vk_features
+    get_properties -> vk_physical_device:vk_properties
+    anv_init_wsi -> vk_physical_device:wsi_device
+
+    // vkEnumeratePhysicalDevices resources
+    anv_physical_device:vk_physical_device -> vk_physical_device:vk_physical_device
+    vk_physical_device:vk_instance -> vk_instance:vk_instance [constraint=false, label="reference", style=dashed]
+    
+
+    
+    
+}
