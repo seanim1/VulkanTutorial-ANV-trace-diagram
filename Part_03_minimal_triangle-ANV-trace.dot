@@ -43,15 +43,25 @@ digraph call_graph {
     anv_CreateInstance -> vk_instance_init
     anv_CreateInstance -> vk_instance:physical_devices_enumerate [label="callback function registered \n anv_physical_device_try_create()"]
     anv_CreateInstance -> vk_instance:physical_devices_try_create_for_drm [label="callback function registered \n anv_physical_device_destroy()"]
+    anv_CreateInstance -> anv_init_dri_options
+    subgraph {
+        rank=same
+        vk_instance_dispatch_table_from_entrypoints
+        vk_instance_init
+        anv_init_dri_options
+    }
+    vk_instance_dispatch_table_from_entrypoints -> vk_instance_init [style=invis]
+    vk_instance_init -> anv_init_dri_options [style=invis]
+
     vk_instance_init -> vk_object_base_instance_init
     vk_instance_init -> vk_instance_dispatch_table_from_entrypoints
     vk_object_base_instance_init -> anv_instance:vk_instance
     vk_instance_init -> vk_instance:vk_app_info [label="from application's pCreateInfo of vkCreateInstance"]
     vk_instance_init -> vk_instance:vk_instance_extension_table [label="instance->enabled_extensions.extensions[idx] = true"]
-    anv_CreateInstance -> anv_init_dri_options
     anv_init_dri_options -> anv_instance:workaround_flag_1 [label="setting game specific workaround"]
     anv_init_dri_options -> anv_instance:workaround_flag_2 [label="setting game specific workaround"]
     anv_init_dri_options -> anv_instance:workaround_flag_3 [label="setting game specific workaround"]
+
 
     // vkCreateInstance resources
     VkInstance -> anv_instance:anv_instance
@@ -130,11 +140,15 @@ digraph call_graph {
     vk_common_EnumeratePhysicalDevices -> enumerate_drm_physical_devices_locked
     enumerate_drm_physical_devices_locked -> drmGetDevices2
     enumerate_drm_physical_devices_locked -> anv_physical_device_try_create
+    subgraph {
+        rank=same
+        drmGetDevices2
+        anv_physical_device_try_create
+    }
+    drmGetDevices2 -> anv_physical_device_try_create [style=invis]
+
     vk_instance:physical_devices_try_create_for_drm -> anv_physical_device_try_create [constraint=false, label="callback function", style=dashed]
     anv_physical_device_try_create -> vk_physical_device_dispatch_table_from_entrypoints
-    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with anv_physical_device_entrypoints"]
-    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with wsi_physical_device_entrypoints"]
-    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with vk_common_physical_device_entrypoints"]
     anv_physical_device_try_create -> anv_physical_device_init_heaps
     anv_physical_device_try_create -> brw_compiler_create
     anv_physical_device_try_create -> isl_device_init
@@ -145,6 +159,32 @@ digraph call_graph {
     anv_physical_device_try_create -> get_properties
     anv_physical_device_try_create -> anv_init_wsi
 
+    subgraph {
+        rank=same
+        vk_physical_device_dispatch_table_from_entrypoints
+        anv_physical_device_init_heaps
+        brw_compiler_create
+        isl_device_init
+        anv_physical_device_init_va_ranges
+        anv_physical_device_init_disk_cache
+        get_device_extensions
+        get_features
+        get_properties
+        anv_init_wsi
+    }
+    vk_physical_device_dispatch_table_from_entrypoints -> anv_physical_device_init_heaps [style=invis]
+    anv_physical_device_init_heaps -> brw_compiler_create [style=invis]
+    brw_compiler_create -> isl_device_init [style=invis]
+    isl_device_init -> anv_physical_device_init_va_ranges [style=invis]
+    anv_physical_device_init_va_ranges -> anv_physical_device_init_disk_cache [style=invis]
+    anv_physical_device_init_disk_cache -> get_device_extensions [style=invis]
+    get_device_extensions -> get_features [style=invis]
+    get_features -> get_properties [style=invis]
+    get_properties -> anv_init_wsi [style=invis]
+
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with anv_physical_device_entrypoints"]
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with wsi_physical_device_entrypoints"]
+    vk_physical_device_dispatch_table_from_entrypoints -> vk_physical_device:vk_physical_device_dispatch_table [label="dispatch table is populated \n with vk_common_physical_device_entrypoints"]
     anv_physical_device_init_heaps -> anv_physical_device:memory
     brw_compiler_create -> anv_physical_device:brw_compiler
     isl_device_init -> anv_physical_device:isl_device
@@ -159,6 +199,23 @@ digraph call_graph {
     vk_physical_device:vk_instance -> vk_instance:vk_instance [constraint=false, label="reference", style=dashed]
     
 
-    
-    
+    vk_common_GetPhysicalDeviceQueueFamilyProperties  [label="vk_common_GetPhysicalDeviceQueueFamilyProperties", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_physical_device.c?ref_type=heads#L142", target="_blank"]
+    anv_GetPhysicalDeviceQueueFamilyProperties2  [label="anv_GetPhysicalDeviceQueueFamilyProperties2", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_physical_device.c?ref_type=heads#L3120", target="_blank"]
+    anv_device_physical_get_queue_properties  [label="anv_device_physical_get_queue_properties", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_physical_device.c?ref_type=heads#L3120", target="_blank"]
+    get_anv_queue_family_properties_template  [label="get_anv_queue_family_properties_template", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/intel/vulkan/anv_physical_device.c?ref_type=heads#L3120", target="_blank"]
+
+    vk_physical_device:vk_physical_device_dispatch_table -> anv_GetPhysicalDeviceQueueFamilyProperties2 [constraint=false, label="callback function", style=dashed]    
+    vk_common_GetPhysicalDeviceQueueFamilyProperties -> anv_GetPhysicalDeviceQueueFamilyProperties2
+    anv_GetPhysicalDeviceQueueFamilyProperties2 -> anv_device_physical_get_queue_properties
+    anv_device_physical_get_queue_properties -> get_anv_queue_family_properties_template
+
+    vkCreateDevice  [label="vkCreateDevice", shape=box, fillcolor="#d5bbff", URL="https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDevices.html", target="_blank"]
+    anv_CreateDevice  [label="anv_CreateDevice", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L484", target="_blank"]
+    vk_device_dispatch_table_from_entrypoints  [label="vk_device_dispatch_table_from_entrypoints", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L484", target="_blank"]
+    vk_device_init  [label="vk_device_init", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L484", target="_blank"]
+
+    vk_common_CreateCommandPool  [label="vk_common_CreateCommandPool", shape=box, fillcolor="#ffbbbb", URL="https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/vulkan/runtime/vk_instance.c?ref_type=heads#L484", target="_blank"]
+    vkCreateDevice -> anv_CreateDevice
+    anv_CreateDevice -> vk_device_dispatch_table_from_entrypoints
+    anv_CreateDevice -> vk_device_init
 }
