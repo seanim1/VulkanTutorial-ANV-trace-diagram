@@ -2,19 +2,19 @@ digraph call_graph {
     compound=true
     newrank=true
     graph [rankdir=LR, splines=line, fontname="Helvetica"]
-    node  [fontname="Helvetica", fontsize=12, shape=plain]
+    node  [fontname="Helvetica", fontsize=16, shape=plain]
     edge  [fontname="Helvetica", fontsize=10]
 
-        subgraph cluster_API_Handles {
-        label="API_Handles"
+    subgraph cluster_API_Handles {
+        label="Vulkan API_Handles"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+        fillcolor="#ff353555"
+        fontsize=48
 
         VkInstance [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkInstance</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkInstance</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -25,7 +25,7 @@ digraph call_graph {
         VkPhysicalDevice [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkPhysicalDevice</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkPhysicalDevice</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -36,7 +36,7 @@ digraph call_graph {
         VkDevice [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkDevice</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkDevice</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -47,7 +47,7 @@ digraph call_graph {
         VkQueue [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkQueue</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkQueue</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -58,7 +58,7 @@ digraph call_graph {
         VkSwapchainKHR [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkSwapchainKHR</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkSwapchainKHR</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -69,7 +69,7 @@ digraph call_graph {
         arr_VkImage [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">VkImage[]</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkImage[]</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -77,17 +77,106 @@ digraph call_graph {
                 </TR>
             </TABLE>
         >];
+        arr_VkImageView [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkImageView[]</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkShaderModule [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkShaderModule</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkPipelineLayout [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkPipelineLayout</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkPipeline [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkPipeline</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkCommandPool [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkCommandPool</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkCommandBuffer [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkCommandBuffer</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkSemaphore [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkSemaphore</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+        VkFence [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="36">VkFence</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6"></TD>
+                </TR>
+            </TABLE>
+        >];
+
     }
     subgraph cluster_AnvResources {
         label="AnvResources"
         style=filled
-        fillcolor="#f5f0ff"
+        fillcolor="#39dbff4b"
         fontsize=32
 
         struct_anv_instance [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_anv_instance</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_anv_instance</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -106,7 +195,7 @@ digraph call_graph {
         struct_vk_instance [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_vk_instance</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_instance</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -129,7 +218,7 @@ digraph call_graph {
         struct_anv_physical_device [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_anv_physical_device</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_anv_physical_device</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -160,7 +249,7 @@ digraph call_graph {
         struct_vk_physical_device [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_vk_physical_device</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_physical_device</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -175,7 +264,7 @@ digraph call_graph {
         anv_device [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_device</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">anv_device</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -214,7 +303,7 @@ digraph call_graph {
         struct_wsi_swapchain [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_wsi_swapchain</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_wsi_swapchain</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -253,7 +342,7 @@ digraph call_graph {
         struct_vk_queue [label=<
             <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
                 <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">struct_vk_queue</TD>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_queue</FONT></TD>
                 </TR>
                 <TR>
                     <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
@@ -265,629 +354,1627 @@ digraph call_graph {
                 </TR>
             </TABLE>
         >];
+        struct_vk_shader_module [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_shader_module</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_shader_module.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_pipeline_layout [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_pipeline_layout</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_pipeline_layout.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_pipeline_cache [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_pipeline_cache</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_pipeline_cache.h</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_graphics_pipeline [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_graphics_pipeline</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_pipeline.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_command_pool [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_command_pool</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_command_pool.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_command_buffer [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_command_buffer</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_command_pool.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_anv_cmd_graphics_state [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_anv_cmd_graphics_state</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">intel/vulkan/anv_private.h</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_semaphore [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_semaphore</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_semaphore.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
+        struct_vk_fence [label=<
+            <TABLE BGCOLOR="#fcfced" COLOR="#00ff22" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                <TR>
+                    <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="42">struct_vk_fence</FONT></TD>
+                </TR>
+                <TR>
+                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                    <TD ROWSPAN="1" COLSPAN="6">vulkan/runtime/vk_fence.c</TD>
+                </TR>
+                <TR>
+                    <TD PORT="base" ROWSPAN="1" COLSPAN="4">struct vk_object_base</TD>
+                    <TD ROWSPAN="1" COLSPAN="4">base</TD>
+                </TR>
+            </TABLE>
+        >];
         struct_anv_instance:title -> VkInstance:title [color="#00ff22"]
+        struct_anv_instance:vk -> struct_vk_instance:title
         struct_anv_physical_device:title -> VkPhysicalDevice:title [color="#00ff22"]
+        struct_anv_physical_device:vk -> struct_vk_physical_device:title
         anv_device:title -> VkDevice:title [color="#00ff22"]
         struct_wsi_swapchain:title -> VkSwapchainKHR:title [color="#00ff22"]
         struct_vk_queue:title -> VkQueue:title [color="#00ff22"]
-        struct_anv_instance:vk -> struct_vk_instance:title
-        struct_anv_physical_device:vk -> struct_vk_physical_device:title
     }
-    subgraph cluster_vkCreateInstance {
-        label="vkCreateInstance"
+    subgraph cluster_outer_Instance {
+        label="Instance"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
-        anv_CreateInstance [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_CreateInstance</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_instance.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_CreateInstance</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD PORT="try_create_for_drm" ROWSPAN="1" COLSPAN="4">*</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">physical_devices.try_create_for_drm</TD>
-                </TR>
-                <TR>
-                    <TD PORT="pInstance" ROWSPAN="1" COLSPAN="4">VkInstance *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">pInstance</TD>
-                </TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">callback functions registered</TD></TR>
-                <TR>
-                    <TD PORT="drirc" ROWSPAN="1" COLSPAN="4">struct anv_drirc</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">drirc</TD>
-                </TR>
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_Instance -> in_vkCreateInstance
+        out_vkCreateInstance -> out_Instance
+        subgraph cluster_vkCreateInstance {
+            label="vkCreateInstance"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+            in_vkCreateInstance -> anv_CreateInstance
+            vk_instance_init -> out_vkCreateInstance
+            anv_CreateInstance -> vk_instance_init
+            anv_CreateInstance [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_CreateInstance</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_instance.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_CreateInstance</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="try_create_for_drm" ROWSPAN="1" COLSPAN="4">*</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">physical_devices.try_create_for_drm</TD>
+                    </TR>
+                    <TR>
+                        <TD PORT="pInstance" ROWSPAN="1" COLSPAN="4">VkInstance *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pInstance</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">callback functions registered</TD></TR>
+                    <TR>
+                        <TD PORT="drirc" ROWSPAN="1" COLSPAN="4">struct anv_drirc</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">drirc</TD>
+                    </TR>
 
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_private.h</TD>
-                    <TD PORT="instance" ROWSPAN="1" COLSPAN="3">struct anv_instance *</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">instance</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/UTIL/vk_dispatch_table.c</TD>
-                    <TD PORT="vk_instance_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_instance_dispatch_table_from_entrypoints</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
-                    <TD PORT="vk_instance_init" ROWSPAN="1" COLSPAN="5">vk_instance_init</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_instance.c</TD>
-                    <TD PORT="anv_init_dri_options" ROWSPAN="1" COLSPAN="5">anv_init_dri_options</TD>
-                </TR>
-            </TABLE>
-        >];
-        vk_instance_init [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vk_instance_init</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vk_instance_init</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.h</TD>
-                    <TD PORT="dispatch_table" ROWSPAN="1" COLSPAN="3">struct vk_instance_dispatch_table *</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">dispatch_table</TD>
-                </TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Comment: dispatch_table with anv_instance_entrypoints<BR/>dispatch_table populated with anv_instance_entrypoints, <BR/>wsi_instnace_entrypoints, vk_common_instance_entrypoints</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_private.h</TD>
+                        <TD PORT="instance" ROWSPAN="1" COLSPAN="3">struct anv_instance *</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">instance</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/UTIL/vk_dispatch_table.c</TD>
+                        <TD PORT="vk_instance_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_instance_dispatch_table_from_entrypoints</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
+                        <TD PORT="vk_instance_init" ROWSPAN="1" COLSPAN="5">vk_instance_init</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_instance.c</TD>
+                        <TD PORT="anv_init_dri_options" ROWSPAN="1" COLSPAN="5">anv_init_dri_options</TD>
+                    </TR>
+                </TABLE>
+            >];
+            vk_instance_init [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_instance_init</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_instance_init</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.h</TD>
+                        <TD PORT="dispatch_table" ROWSPAN="1" COLSPAN="3">struct vk_instance_dispatch_table *</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">dispatch_table</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Comment: dispatch_table with anv_instance_entrypoints<BR/>dispatch_table populated with anv_instance_entrypoints, <BR/>wsi_instnace_entrypoints, vk_common_instance_entrypoints</TD></TR>
 
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_object.c</TD>
-                    <TD PORT="vk_instance_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_instance_dispatch_table_from_entrypoints</TD>
-                </TR>
-            </TABLE>
-        >];
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_object.c</TD>
+                        <TD PORT="vk_instance_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_instance_dispatch_table_from_entrypoints</TD>
+                    </TR>
+                </TABLE>
+            >];
 
-        anv_CreateInstance:instance -> struct_anv_instance:title
-        anv_CreateInstance:vk_instance_init -> vk_instance_init:title
-        vk_instance_init:dispatch_table -> struct_vk_instance:dispatch_table
-        anv_CreateInstance:drirc -> struct_anv_instance:drirc
+            anv_CreateInstance:instance -> struct_anv_instance:title
+            anv_CreateInstance:vk_instance_init -> vk_instance_init:title
+            vk_instance_init:dispatch_table -> struct_vk_instance:dispatch_table
+            anv_CreateInstance:drirc -> struct_anv_instance:drirc
+        }
     }
-
-    subgraph cluster_vkEnumeratePhysicalDevices {
-        label="vkEnumeratePhysicalDevices"
+    out_Instance -> in_PhysicalCapabilities
+    subgraph cluster_outer_PhysicalCapabilities {
+        label="PhysicalCapabilities"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
-        vk_common_EnumeratePhysicalDevices [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vk_common_EnumeratePhysicalDevices</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vk_common_EnumeratePhysicalDevices</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
-                    <TD PORT="enumerate_physical_devices" ROWSPAN="1" COLSPAN="5">enumerate_physical_devices</TD>
-                </TR>
-            </TABLE>
-        >];
-        enumerate_physical_devices [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">enumerate_physical_devices</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">enumerate_physical_devices</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
-                    <TD PORT="enumerate_physical_devices_locked" ROWSPAN="1" COLSPAN="5">enumerate_physical_devices_locked</TD>
-                </TR>
-            </TABLE>
-        >];
-        enumerate_physical_devices_locked [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">enumerate_physical_devices_locked</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">enumerate_physical_devices</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR>
-                    <TD PORT="enumerate" ROWSPAN="1" COLSPAN="4">*</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">physical_devices.enumerate</TD>
-                </TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">util/libdrm.h</TD>
-                    <TD PORT="drmGetDevices2" ROWSPAN="1" COLSPAN="5">drmGetDevices2</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="anv_physical_device_try_create" ROWSPAN="1" COLSPAN="5">anv_physical_device_try_create</TD>
-                </TR>
-            </TABLE>
-        >];
-        anv_physical_device_try_create:dispatch_table -> struct_vk_physical_device:dispatch_table
-        anv_physical_device_try_create [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_physical_device_try_create</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_try_create</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.h</TD>
-                    <TD PORT="dispatch_table" ROWSPAN="1" COLSPAN="3">struct vk_physical_device_dispatch_table *</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">dispatch_table</TD>
-                </TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Comment: anv_physical_device_entrypoints<BR/>, wsi_physical_device_entrypoints, vk_common_physical_device_entrypoints</TD></TR>
-
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_private.h</TD>
-                    <TD PORT="device" ROWSPAN="1" COLSPAN="3">struct anv_physical_device *</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">device</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/UTIL/vk_dispatch_table.c</TD>
-                    <TD PORT="vk_physical_device_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_physical_device_dispatch_table_from_entrypoints</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_physical_device.c</TD>
-                    <TD PORT="vk_physical_device_init" ROWSPAN="1" COLSPAN="5">vk_physical_device_init</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="anv_physical_device_init_heaps" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_heaps</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/compiler/brw/brw_compiler.c</TD>
-                    <TD PORT="brw_compiler_create" ROWSPAN="1" COLSPAN="5">brw_compiler_create</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/isl/isl.c</TD>
-                    <TD PORT="isl_device_init" ROWSPAN="1" COLSPAN="5">isl_device_init</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_va.c</TD>
-                    <TD PORT="anv_physical_device_init_va_ranges" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_va_ranges</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="anv_physical_device_init_disk_cache" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_disk_cache</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="get_device_extensions" ROWSPAN="1" COLSPAN="5">get_device_extensions</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="get_features" ROWSPAN="1" COLSPAN="5">get_features</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="get_features" ROWSPAN="1" COLSPAN="5">get_features</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_wsi.c</TD>
-                    <TD PORT="anv_init_wsi" ROWSPAN="1" COLSPAN="5">anv_init_wsi</TD>
-                </TR>
-            </TABLE>
-        >];
-        vk_physical_device_init [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vk_physical_device_init</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_physical_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vk_physical_device_init</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        anv_physical_device_init_heaps [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_physical_device_init_heaps</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_init_heaps</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        brw_compiler_create [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">brw_compiler_create</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/compiler/brw/brw_compiler.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">struct brw_compiler *</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">brw_compiler_create</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        isl_device_init [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">isl_device_init</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/isl/isl_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">void</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">isl_device_init</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        anv_physical_device_init_va_ranges [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_physical_device_init_va_ranges</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_va.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">void</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_init_va_ranges</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        anv_physical_device_try_create:device -> struct_anv_physical_device:title
-        struct_vk_instance:enumerate -> enumerate_physical_devices_locked:enumerate [style=dotted]
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_PhysicalCapabilities -> in_vkEnumeratePhysicalDevices
+        out_vkEnumeratePhysicalDevices -> in_vkGetPhysicalDeviceQueueFamilyProperties
+        out_vkGetPhysicalDeviceQueueFamilyProperties -> out_PhysicalCapabilities
         
-        vk_common_EnumeratePhysicalDevices:enumerate_physical_devices -> enumerate_physical_devices:title
-        enumerate_physical_devices:enumerate_physical_devices_locked -> enumerate_physical_devices_locked:title
-        enumerate_physical_devices_locked:anv_physical_device_try_create -> anv_physical_device_try_create:title
-        
-        anv_physical_device_try_create:vk_physical_device_init -> vk_physical_device_init:title
+        subgraph cluster_vkEnumeratePhysicalDevices {
+            label="vkEnumeratePhysicalDevices"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+            in_vkEnumeratePhysicalDevices -> vk_common_EnumeratePhysicalDevices
+            vk_physical_device_init -> out_vkEnumeratePhysicalDevices
+            vk_common_EnumeratePhysicalDevices -> enumerate_physical_devices -> enumerate_physical_devices_locked -> anv_physical_device_try_create -> vk_physical_device_init
+            vk_common_EnumeratePhysicalDevices [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_EnumeratePhysicalDevices</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_EnumeratePhysicalDevices</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
+                        <TD PORT="enumerate_physical_devices" ROWSPAN="1" COLSPAN="5">enumerate_physical_devices</TD>
+                    </TR>
+                </TABLE>
+            >];
+            enumerate_physical_devices [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">enumerate_physical_devices</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">enumerate_physical_devices</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_instance.c</TD>
+                        <TD PORT="enumerate_physical_devices_locked" ROWSPAN="1" COLSPAN="5">enumerate_physical_devices_locked</TD>
+                    </TR>
+                </TABLE>
+            >];
+            enumerate_physical_devices_locked [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">enumerate_physical_devices_locked</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">enumerate_physical_devices</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR>
+                        <TD PORT="enumerate" ROWSPAN="1" COLSPAN="4">*</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">physical_devices.enumerate</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">util/libdrm.h</TD>
+                        <TD PORT="drmGetDevices2" ROWSPAN="1" COLSPAN="5">drmGetDevices2</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="anv_physical_device_try_create" ROWSPAN="1" COLSPAN="5">anv_physical_device_try_create</TD>
+                    </TR>
+                </TABLE>
+            >];
+            anv_physical_device_try_create:dispatch_table -> struct_vk_physical_device:dispatch_table
+            anv_physical_device_try_create [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_physical_device_try_create</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_try_create</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_instance.h</TD>
+                        <TD PORT="dispatch_table" ROWSPAN="1" COLSPAN="3">struct vk_physical_device_dispatch_table *</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">dispatch_table</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Comment: anv_physical_device_entrypoints<BR/>, wsi_physical_device_entrypoints, vk_common_physical_device_entrypoints</TD></TR>
 
-    }        
-    subgraph cluster_vkGetPhysicalDeviceQueueFamilyProperties {
-        label="vkGetPhysicalDeviceQueueFamilyProperties"
-        style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_private.h</TD>
+                        <TD PORT="device" ROWSPAN="1" COLSPAN="3">struct anv_physical_device *</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">device</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/UTIL/vk_dispatch_table.c</TD>
+                        <TD PORT="vk_physical_device_dispatch_table_from_entrypoints" ROWSPAN="1" COLSPAN="5">vk_physical_device_dispatch_table_from_entrypoints</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_physical_device.c</TD>
+                        <TD PORT="vk_physical_device_init" ROWSPAN="1" COLSPAN="5">vk_physical_device_init</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="anv_physical_device_init_heaps" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_heaps</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/compiler/brw/brw_compiler.c</TD>
+                        <TD PORT="brw_compiler_create" ROWSPAN="1" COLSPAN="5">brw_compiler_create</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/isl/isl.c</TD>
+                        <TD PORT="isl_device_init" ROWSPAN="1" COLSPAN="5">isl_device_init</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_va.c</TD>
+                        <TD PORT="anv_physical_device_init_va_ranges" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_va_ranges</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="anv_physical_device_init_disk_cache" ROWSPAN="1" COLSPAN="5">anv_physical_device_init_disk_cache</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="get_device_extensions" ROWSPAN="1" COLSPAN="5">get_device_extensions</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="get_features" ROWSPAN="1" COLSPAN="5">get_features</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="get_features" ROWSPAN="1" COLSPAN="5">get_features</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_wsi.c</TD>
+                        <TD PORT="anv_init_wsi" ROWSPAN="1" COLSPAN="5">anv_init_wsi</TD>
+                    </TR>
+                </TABLE>
+            >];
+            vk_physical_device_init [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_physical_device_init</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_physical_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_physical_device_init</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
 
-        vk_common_GetPhysicalDeviceQueueFamilyProperties [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vkGetPhysicalDeviceQueueFamilyProperties</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_physical_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vkGetPhysicalDeviceQueueFamilyProperties</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="anv_GetPhysicalDeviceQueueFamilyProperties2" ROWSPAN="1" COLSPAN="5">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
-                </TR>
-            </TABLE>
-        >];
-        anv_GetPhysicalDeviceQueueFamilyProperties2 [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">void</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        vk_common_GetPhysicalDeviceQueueFamilyProperties:anv_GetPhysicalDeviceQueueFamilyProperties2 -> anv_GetPhysicalDeviceQueueFamilyProperties2:title
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            anv_physical_device_init_heaps [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_physical_device_init_heaps</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_init_heaps</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            brw_compiler_create [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">brw_compiler_create</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/compiler/brw/brw_compiler.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">struct brw_compiler *</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">brw_compiler_create</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            isl_device_init [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">isl_device_init</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/isl/isl_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">isl_device_init</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            anv_physical_device_init_va_ranges [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_physical_device_init_va_ranges</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_va.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_physical_device_init_va_ranges</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            anv_physical_device_try_create:device -> struct_anv_physical_device:title
+            struct_vk_instance:enumerate -> enumerate_physical_devices_locked:enumerate [style=dotted]
+            
+            vk_common_EnumeratePhysicalDevices:enumerate_physical_devices -> enumerate_physical_devices:title
+            enumerate_physical_devices:enumerate_physical_devices_locked -> enumerate_physical_devices_locked:title
+            enumerate_physical_devices_locked:anv_physical_device_try_create -> anv_physical_device_try_create:title
+            
+            anv_physical_device_try_create:vk_physical_device_init -> vk_physical_device_init:title
+            anv_physical_device_try_create:brw_compiler_create -> brw_compiler_create:title
+            anv_physical_device_try_create:isl_device_init -> isl_device_init:title
+            anv_physical_device_try_create:anv_physical_device_init_va_ranges -> anv_physical_device_init_va_ranges:title
+            anv_physical_device_try_create:anv_physical_device_init_heaps -> anv_physical_device_init_heaps:title
+        }        
+        subgraph cluster_vkGetPhysicalDeviceQueueFamilyProperties {
+            label="vkGetPhysicalDeviceQueueFamilyProperties"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+            in_vkGetPhysicalDeviceQueueFamilyProperties -> vk_common_GetPhysicalDeviceQueueFamilyProperties
+            anv_GetPhysicalDeviceQueueFamilyProperties2 -> out_vkGetPhysicalDeviceQueueFamilyProperties
+            vk_common_GetPhysicalDeviceQueueFamilyProperties -> anv_GetPhysicalDeviceQueueFamilyProperties2
+
+            vk_common_GetPhysicalDeviceQueueFamilyProperties [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vkGetPhysicalDeviceQueueFamilyProperties</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_physical_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vkGetPhysicalDeviceQueueFamilyProperties</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="anv_GetPhysicalDeviceQueueFamilyProperties2" ROWSPAN="1" COLSPAN="5">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
+                    </TR>
+                </TABLE>
+            >];
+            anv_GetPhysicalDeviceQueueFamilyProperties2 [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_GetPhysicalDeviceQueueFamilyProperties2</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_physical_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_GetPhysicalDeviceQueueFamilyProperties:anv_GetPhysicalDeviceQueueFamilyProperties2 -> anv_GetPhysicalDeviceQueueFamilyProperties2:title
+        }
     }
-    subgraph cluster_vkCreateDevice {
-        label="vkCreateDevice"
+    out_PhysicalCapabilities -> in_LogicalDevice
+    subgraph cluster_outer_LogicalDevice {
+        label="LogicalDevice"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_LogicalDevice -> anv_CreateDevice
+        anv_CreateDevice -> out_LogicalDevice
+        anv_CreateDevice -> vk_common_GetDeviceQueue [style=invis]
+        subgraph cluster_vkCreateDevice {
+            label="vkCreateDevice"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
-        anv_CreateDevice [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">anv_CreateDevice</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">anv_CreateDevice</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD PORT="pDevice" ROWSPAN="1" COLSPAN="4">VkDevice*</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">pDevice</TD>
-                </TR>
-                <TR>
-                    <TD PORT="device" ROWSPAN="1" COLSPAN="4">anv_device *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">device</TD>
-                </TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR>
-                    <TD PORT="instance" ROWSPAN="1" COLSPAN="4">struct anv_instance *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">instance</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
-                    <TD PORT="anv_GetPhysicalDeviceQueueFamilyProperties2" ROWSPAN="1" COLSPAN="5">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
-                </TR>
-            </TABLE>
-        >];
+            anv_CreateDevice [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_CreateDevice</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_CreateDevice</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pDevice" ROWSPAN="1" COLSPAN="4">VkDevice*</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pDevice</TD>
+                    </TR>
+                    <TR>
+                        <TD PORT="device" ROWSPAN="1" COLSPAN="4">anv_device *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">device</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="instance" ROWSPAN="1" COLSPAN="4">struct anv_instance *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">instance</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_physical_device.c</TD>
+                        <TD PORT="anv_GetPhysicalDeviceQueueFamilyProperties2" ROWSPAN="1" COLSPAN="5">anv_GetPhysicalDeviceQueueFamilyProperties2</TD>
+                    </TR>
+                </TABLE>
+            >];
+            anv_CreateDevice:write -> anv_device:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkGetDeviceQueue {
+            label="vkGetDeviceQueue"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_GetDeviceQueue [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_GetDeviceQueue</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_GetDeviceQueue</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">vk_queue</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">queue</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">VkQueue *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pQueue</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_device.c</TD>
+                        <TD PORT="vk_common_GetDeviceQueue2" ROWSPAN="1" COLSPAN="5">vk_common_GetDeviceQueue2</TD>
+                    </TR>
+                </TABLE>
+            >];
+            vk_common_GetDeviceQueue2 [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_GetDeviceQueue2</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_device.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_GetDeviceQueue2</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_GetDeviceQueue -> struct_vk_queue:title [color="#007bff", penwidth=6.0]
+            vk_common_GetDeviceQueue:vk_common_GetDeviceQueue2 -> vk_common_GetDeviceQueue2:title
+        }
     }
-    subgraph cluster_vkGetDeviceQueue {
-        label="vkGetDeviceQueue"
+    out_LogicalDevice -> in_Swapchain
+    subgraph cluster_outer_Swapchain {
+        label="Swapchain"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_Swapchain -> wsi_CreateSwapchainKHR 
+        anv_CreateImageView -> out_Swapchain
+        wsi_CreateSwapchainKHR -> wsi_GetSwapchainImagesKHR -> anv_CreateImageView [style=invis]
+        subgraph cluster_vkCreateSwapchainKHR {
+            label="vkCreateSwapchainKHR"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
-        vk_common_GetDeviceQueue [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vk_common_GetDeviceQueue</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vk_common_GetDeviceQueue</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="4">vk_queue</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">queue</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="4">VkQueue *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">pQueue</TD>
-                </TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_device.c</TD>
-                    <TD PORT="vk_common_GetDeviceQueue2" ROWSPAN="1" COLSPAN="5">vk_common_GetDeviceQueue2</TD>
-                </TR>
-            </TABLE>
-        >];
-        vk_common_GetDeviceQueue2 [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">vk_common_GetDeviceQueue2</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_device.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">vk_common_GetDeviceQueue2</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        vk_common_GetDeviceQueue:vk_common_GetDeviceQueue2 -> vk_common_GetDeviceQueue2:title
+            wsi_CreateSwapchainKHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">wsi_CreateSwapchainKHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">wsi_CreateSwapchainKHR</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="swapchain" ROWSPAN="1" COLSPAN="4">struct wsi_swapchain</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">swapchain</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">VkSwapchainKHR *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pSwapchain</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            wsi_CreateSwapchainKHR:swapchain -> struct_wsi_swapchain:title
+        }
+        subgraph cluster_vkGetSwapchainImagesKHR {
+            label="vkGetSwapchainImagesKHR"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            wsi_GetSwapchainImagesKHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">wsi_GetSwapchainImagesKHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">wsi_GetSwapchainImagesKHR</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pSwapchainImages" ROWSPAN="1" COLSPAN="4">VkImage *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pSwapchainImages</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">VkImage</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">image</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            wsi_GetSwapchainImagesKHR:pSwapchainImages -> arr_VkImage:title
+        }
+        subgraph cluster_vkCreateImageView {
+            label="vkCreateImageView x3"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            anv_CreateImageView [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_CreateImageView</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_image_view.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_CreateImageView</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="iview" ROWSPAN="1" COLSPAN="4">struct anv_image_view *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">iview</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">VkImageView *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pView</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            anv_CreateImageView:iview -> arr_VkImageView:title
+        }
     }
-
-    subgraph cluster_vkCreateSwapchainKHR {
-        label="vkCreateSwapchainKHR"
+    out_LogicalDevice -> in_Shaders
+    subgraph cluster_outer_Shaders {
+        label="Shaders"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_Shaders -> vk_common_CreateShaderModule
+        vk_common_CreateShaderModule -> out_Shaders
+        vk_common_CreateShaderModule
+        subgraph cluster_vkCreateShaderModule {
+            label="vkCreateShaderModule"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
-        wsi_CreateSwapchainKHR [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">wsi_CreateSwapchainKHR</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">wsi_CreateSwapchainKHR</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD PORT="swapchain" ROWSPAN="1" COLSPAN="4">struct wsi_swapchain</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">swapchain</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="4">VkSwapchainKHR *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">pSwapchain</TD>
-                </TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        wsi_CreateSwapchainKHR:swapchain -> struct_wsi_swapchain:title
+            vk_common_CreateShaderModule [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreateShaderModule</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_shader_module.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreateShaderModule</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pShaderModule" ROWSPAN="1" COLSPAN="4">VkShaderModule *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pShaderModule</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="module" ROWSPAN="1" COLSPAN="4">struct vk_shader_module *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">module</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreateShaderModule:module -> struct_vk_shader_module:title
+            vk_common_CreateShaderModule:pShaderModule -> VkShaderModule:title
+        }
     }
-    subgraph cluster_vkGetSwapchainImagesKHR {
-        label="vkGetSwapchainImagesKHR"
+    out_Shaders -> in_Pipeline
+    subgraph cluster_outer_Pipeline {
+        label="Pipeline"
         style=filled
-        fillcolor="#f5f0ff"
-        fontsize=32
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_Pipeline -> vk_common_CreatePipelineLayout
+        vk_common_CreateGraphicsPipelines -> out_Pipeline
+        vk_common_CreatePipelineLayout -> vk_common_CreateGraphicsPipelines [style=invis]
+        subgraph cluster_vkCreatePipelineLayout {
+            label="vkCreatePipelineLayout"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
-        wsi_GetSwapchainImagesKHR [label=<
-            <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
-                <TR>
-                    <TD PORT="title" ROWSPAN="1" COLSPAN="8">wsi_GetSwapchainImagesKHR</TD>
-                </TR>
-                <TR>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
-                    <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
-                    <TD ROWSPAN="1" COLSPAN="3">wsi_GetSwapchainImagesKHR</TD>
-                </TR>
-                <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
-                <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
-                <TR>
-                    <TD PORT="pSwapchainImages" ROWSPAN="1" COLSPAN="4">VkImage *</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">pSwapchainImages</TD>
-                </TR>
-                <TR>
-                    <TD ROWSPAN="1" COLSPAN="4">VkImage</TD>
-                    <TD ROWSPAN="1" COLSPAN="4">image</TD>
-                </TR>
-                <TR><TD BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
-                <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
-            </TABLE>
-        >];
-        wsi_GetSwapchainImagesKHR:pSwapchainImages -> arr_VkImage:title
+            vk_common_CreatePipelineLayout [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreatePipelineLayout</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_pipeline_layout.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreatePipelineLayout</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pPipelineLayout" ROWSPAN="1" COLSPAN="4">VkPipelineLayout *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pPipelineLayout</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="module" ROWSPAN="1" COLSPAN="4">struct vk_pipeline_layout *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">module</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreatePipelineLayout:pPipelineLayout -> VkPipelineLayout:title
+            vk_common_CreatePipelineLayout:module -> struct_vk_pipeline_layout:title
+        }
+        subgraph cluster_vkCreateGraphicsPipelines {
+            label="vkCreateGraphicsPipelines"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_CreateGraphicsPipelines [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreateGraphicsPipelines</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_pipeline.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreateGraphicsPipelines</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pPipelines" ROWSPAN="1" COLSPAN="4">VkPipeline *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pPipelines</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="pipeline" ROWSPAN="1" COLSPAN="4">struct vk_graphics_pipeline *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pipeline</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreateGraphicsPipelines:pipeline -> struct_vk_graphics_pipeline:title
+            vk_common_CreateGraphicsPipelines:pPipelines -> VkPipeline:title
+        }
     }
+    out_LogicalDevice -> in_CommandPool
+    subgraph cluster_outer_CommandPool {
+        label="CommandPool"
+        style=filled
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_CommandPool -> vk_common_CreateCommandPool
+        vk_common_AllocateCommandBuffers -> out_CommandPool
+        vk_common_CreateCommandPool -> vk_common_AllocateCommandBuffers [style=invis]
+        subgraph cluster_vkCreateCommandPool {
+            label="vkCreateCommandPool"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
+            vk_common_CreateCommandPool [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreateCommandPool</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_command_pool.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreateCommandPool</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pCommandPool" ROWSPAN="1" COLSPAN="4">VkCommandPool *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pCommandPool</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="pool" ROWSPAN="1" COLSPAN="4">struct vk_command_pool *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pool</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreateCommandPool:pCommandPool -> VkCommandPool:title
+            vk_common_CreateCommandPool:pool -> struct_vk_command_pool:title
+        }
+        subgraph cluster_vkAllocateCommandBuffers {
+            label="vkAllocateCommandBuffers"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
 
+            vk_common_AllocateCommandBuffers [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_AllocateCommandBuffers</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_command_pool.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_AllocateCommandBuffers</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD PORT="pCommandBuffers" ROWSPAN="1" COLSPAN="4">VkCommandBuffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pCommandBuffers</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD PORT="cmd_buffer" ROWSPAN="1" COLSPAN="4">struct vk_command_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_AllocateCommandBuffers:pCommandBuffers -> VkCommandBuffer:title
+            vk_common_AllocateCommandBuffers:cmd_buffer -> struct_vk_command_buffer:title
+        }
+    }
+    out_Swapchain -> in_CommandRecording
+    out_Pipeline -> in_CommandRecording
+    out_CommandPool -> in_CommandRecording
+    subgraph cluster_outer_CommandRecording {
+        label="CommandRecording"
+        style=filled
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_CommandRecording -> gfx125_BeginCommandBuffer
+        gfx125_EndCommandBuffer -> out_CommandRecording
+        gfx125_BeginCommandBuffer -> gfx125_CmdBeginRendering -> vk_common_CmdBindPipeline -> gfx125_CmdDraw -> gfx125_CmdEndRendering2KHR -> gfx125_EndCommandBuffer
+        subgraph cluster_vkBeginCommandBuffer {
+            label="vkBeginCommandBuffer"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            gfx125_BeginCommandBuffer [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">gfx125_BeginCommandBuffer</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/genX_cmd_buffer.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">gfx125_BeginCommandBuffer</TD>
+                    </TR>
+                    <TR><TD BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            gfx125_BeginCommandBuffer:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkCmdBeginRendering {
+            label="vkCmdBeginRendering"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            gfx125_CmdBeginRendering [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">gfx125_CmdBeginRendering</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/genX_cmd_buffer.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">gfx125_CmdBeginRendering</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            gfx125_CmdBeginRendering:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+
+        subgraph cluster_vkCmdBindPipeline {
+            label="vkCmdBindPipeline"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_CmdBindPipeline [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CmdBindPipeline</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_pipeline.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CmdBindPipeline</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_pipeline.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">vk_graphics_pipeline_cmd_bind</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_cmd_buffer.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">anv_cmd_buffer_bind_shaders</TD>
+                    </TR>
+                </TABLE>
+            >];
+            vk_common_CmdBindPipeline:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkCmdDraw {
+            label="vkCmdDraw"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            gfx125_CmdDraw [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">gfx125_CmdDraw</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/genX_cmd_draw.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR void VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">gfx125_CmdDraw</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            gfx125_CmdDraw:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkCmdEndRendering {
+            label="vkCmdEndRendering"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            gfx125_CmdEndRendering2KHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">gfx125_CmdEndRendering2KHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/genX_cmd_buffer.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">gfx125_CmdEndRendering2KHR</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            gfx125_CmdEndRendering2KHR:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkEndCommandBuffer {
+            label="vkEndCommandBuffer"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            gfx125_EndCommandBuffer [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">gfx125_EndCommandBuffer</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/genX_cmd_buffer.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">void</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">gfx125_EndCommandBuffer</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct anv_cmd_buffer *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">cmd_buffer</TD>
+                    </TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            gfx125_EndCommandBuffer:write -> struct_vk_command_buffer:title [color="#007bff", penwidth=6.0]
+        }
+    }
+    subgraph cluster_outer_SyncPrimitive {
+        label="SyncPrimitive"
+        style=filled
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_SyncPrimitive -> vk_common_CreateSemaphore
+        vk_common_CreateFence -> out_SyncPrimitive
+        vk_common_CreateSemaphore -> vk_common_CreateFence [style=invis]
+        subgraph cluster_vkCreateSemaphore {
+            label="vkCreateSemaphore"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_CreateSemaphore [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreateSemaphore</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_semaphore.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreateSemaphore</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct vk_semaphore *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">semaphore</TD>
+                    </TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreateSemaphore:alloc -> struct_vk_semaphore:title [color="#007bff", penwidth=6.0]
+        }
+        subgraph cluster_vkCreateFence {
+            label="vkCreateFence"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_CreateFence [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_CreateFence</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_fence.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_CreateFence</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">struct vk_fence *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">fence</TD>
+                    </TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+            vk_common_CreateFence:alloc -> struct_vk_fence:title [color="#007bff", penwidth=6.0]
+        }
+    }
+    out_SyncPrimitive -> in_FrameLoop
+    out_CommandRecording -> in_FrameLoop
+    subgraph cluster_outer_FrameLoop {
+        label="FrameLoop"
+        style=filled
+        fillcolor="#ff8c008f"
+        fontsize=48
+        in_FrameLoop -> vk_common_WaitForFences
+        anv_QueuePresentKHR -> out_FrameLoop
+        vk_common_WaitForFences -> vk_common_ResetFences -> in_vkAcquireNextImageKHR
+        out_vkAcquireNextImageKHR -> vk_common_QueueSubmit -> anv_QueuePresentKHR
+        subgraph cluster_vkWaitForFences {
+            label="vkWaitForFences"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_WaitForFences [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_WaitForFences</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_fence.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_WaitForFences</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">const VkFence *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pFences</TD>
+                    </TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                </TABLE>
+            >];
+        }
+        VkFence:title -> vk_common_WaitForFences:read [color="#ff0000", penwidth=6.0]
+        subgraph cluster_vkResetFences {
+            label="vkResetFences"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_ResetFences [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_ResetFences</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_fence.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_ResetFences</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="4">const VkFence *</TD>
+                        <TD ROWSPAN="1" COLSPAN="4">pFences</TD>
+                    </TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_fence.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">vk_fence_reset_temporary</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_fence.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">vk_sync_reset</TD>
+                    </TR>
+                </TABLE>
+            >];
+        }
+        VkFence:title -> vk_common_ResetFences:read [color="#ff0000", penwidth=6.0]
+        subgraph cluster_vkAcquireNextImageKHR {
+            label="vkAcquireNextImageKHR"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+            in_vkAcquireNextImageKHR -> wsi_AcquireNextImageKHR
+            wsi_signal_semaphore_for_image -> out_vkAcquireNextImageKHR
+            wsi_AcquireNextImageKHR -> anv_AcquireNextImage2KHR -> wsi_common_acquire_next_image2 -> wsi_signal_semaphore_for_image
+            wsi_AcquireNextImageKHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">wsi_AcquireNextImageKHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">wsi_AcquireNextImageKHR</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">intel/vulkan/anv_wsi.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">anv_AcquireNextImage2KHR</TD>
+                    </TR>
+                </TABLE>
+            >];
+            anv_AcquireNextImage2KHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_AcquireNextImage2KHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_wsi.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_AcquireNextImage2KHR</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">wsi_common_acquire_next_image2</TD>
+                    </TR>
+                </TABLE>
+            >];
+            wsi_common_acquire_next_image2 [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">wsi_common_acquire_next_image2</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">wsi_common_acquire_next_image2</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">wsi_signal_semaphore_for_image</TD>
+                    </TR>
+                </TABLE>
+            >];
+            wsi_signal_semaphore_for_image [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">wsi_signal_semaphore_for_image</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">static VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">wsi_signal_semaphore_for_image</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/wsi/wsi_common_drm.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">wsi_create_sync_for_image_syncobj</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/wsi/wsi_common_drm.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">wsi_create_sync_for_dma_buf_wait</TD>
+                    </TR>
+                </TABLE>
+            >];
+        }
+        subgraph cluster_vkQueueSubmit {
+            label="vkQueueSubmit"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            vk_common_QueueSubmit [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">vk_common_QueueSubmit</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">vulkan/runtime/vk_queue.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VKAPI_ATTR VkResult VKAPI_CALL</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">vk_common_QueueSubmit</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/runtime/vk_queue.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">vk_common_QueueSubmit2</TD>
+                    </TR>
+                </TABLE>
+            >];
+        }
+        subgraph cluster_vkQueuePresentKHR {
+            label="vkQueuePresentKHR"
+            style=filled
+            fillcolor="#f5f0ff"
+            fontsize=32
+
+            anv_QueuePresentKHR [label=<
+                <TABLE BGCOLOR="#fcfced" COLOR="#007bff" BORDER="6" STYLE="ROUNDED" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+                    <TR>
+                        <TD PORT="title" ROWSPAN="1" COLSPAN="8"><FONT POINT-SIZE="28">anv_QueuePresentKHR</FONT></TD>
+                    </TR>
+                    <TR>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="2">Filepath</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Returned</TD>
+                        <TD BGCOLOR="#a8ffc2" ROWSPAN="1" COLSPAN="3">Function</TD>
+                    </TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="2">intel/vulkan/anv_wsi.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">VkResult</TD>
+                        <TD ROWSPAN="1" COLSPAN="3">anv_QueuePresentKHR</TD>
+                    </TR>
+                    <TR><TD PORT="read" BGCOLOR="#ffa8a8" ROWSPAN="1" COLSPAN="8">Reads from</TD></TR>
+                    <TR><TD PORT="write" BGCOLOR="#c7f8ff" ROWSPAN="1" COLSPAN="8">Writes to</TD></TR>
+                    <TR><TD PORT="alloc" BGCOLOR="#fdffc7" ROWSPAN="1" COLSPAN="8">Allocates</TD></TR>
+                    <TR><TD PORT="calls" BGCOLOR="#ecc7ff" ROWSPAN="1" COLSPAN="8">Calls on</TD></TR>
+                    <TR>
+                        <TD ROWSPAN="1" COLSPAN="3">vulkan/wsi/wsi_common.c</TD>
+                        <TD ROWSPAN="1" COLSPAN="5">wsi_common_queue_present</TD>
+                    </TR>
+                </TABLE>
+            >];
+        }
+    }
 }
